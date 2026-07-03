@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klasifikasi Batik Lasem</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- LANDING PAGE -->
+<section id="landing-page">
+
+    <div class="navbar">
+        <h2>BATIK LASEM</h2>
+    </div>
+
+    <div class="hero">
+
+        <div class="hero-left">
+
+
+            <h1>
+                KLASIFIKASI <br>
+                <span>BATIK LASEM</span>
+            </h1>
+
+            <p class="subtitle">
+                Classification System
+            </p>
+
+            <p>
+                Batik Lasem berasal dari Kabupaten Rembang, Jawa Tengah dan merupakan hasil perpaduan budaya Jawa dan Tionghoa sejak abad  ke-15 Batik Lasem juga memiliki motif yang dipengaruhi budaya pesisir dan Tionghoa sehingga menghasilkan karakteristik visual yang berbeda dibandingkan batik dari daerah lain.
+            </p>
+
+            <p>
+                Salah satu Ciri khas Batik Lasem adalah warna merah khas Lasem menyala yang dikenal dengan istilah abang getih pitik, detail motif yang rumit, serta unsur flora, fauna dan budaya pesisir.
+            </p>
+
+            <div class="feature-card">
+                 Warisan Budaya Nusantara
+            </div>
+
+            <div class="feature-card">
+                 Perpaduan Budaya Jawa dan Tionghoa
+            </div>
+
+            <div class="feature-card">
+                 Motif Unik dan Sarat Makna
+            </div>
+
+            <button onclick="openModal()" class="start-btn">
+                Mulai →
+            </button>
+
+        </div>
+
+        <div class="hero-right">
+    <img src="{{ url_for('static', filename='images/bg-batik.jpg') }}"
+         class="hero-image">
+</div>
+    </div>
+
+</section>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+
+    <div class="modal-content">
+
+        <h2>
+            Apakah kamu sudah mengetahui Batik Lasem sebelumnya?
+        </h2>
+
+        <p>
+            Jawabanmu tidak mempengaruhi proses klasifikasi.
+        </p>
+
+        <div class="modal-buttons">
+
+            <button onclick="goUpload()" class="btn-outline">
+                Tidak
+            </button>
+
+            <button onclick="goUpload()" class="btn-primary">
+                Ya
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- UPLOAD PAGE -->
+<section id="upload-page">
+
+    <div class="sidebar">
+        <div class="menu active">📤 Unggah</div>
+        <div class="menu" onclick="backHome()">⬅ Kembali</div>
+    </div>
+
+    <div class="content">
+
+        <h3>Unggah Gambar Motif</h3>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <div class="upload-box">
+
+                <p>Unggah gambar motif Batik Lasem</p>
+
+                <input
+                    type="file"
+                    name="image"
+                    accept=".png,.jpg,.jpeg,.webp"
+                    required
+                >
+
+            </div>
+
+            <div class="button-group">
+
+                <button type="submit" class="predict-btn">
+                    Klasifikasi Motif
+                </button>
+
+                <button type="reset" class="reset-btn">
+                    Reset
+                </button>
+
+                <button type="button"
+                        onclick="backHome()"
+                        class="back-btn">
+                    Kembali
+                </button>
+
+            </div>
+
+        </form>
+{% if prediction %}
+
+<div class="result-card">
+
+    <div class="result-container">
+
+        <!-- gambar -->
+        <div class="result-image">
+            <img src="{{ img_path }}" alt="hasil">
+        </div>
+
+        <!-- informasi -->
+        <div class="result-info">
+
+            {% if prediction == "Tidak Dikenali" %}
+
+<span class="small-title">
+    HASIL KLASIFIKASI
+</span>
+
+<h2>Batik Tidak Terdeteksi</h2>
+
+<div class="confidence-box">
+    <div class="confidence-text">
+        <span>Tingkat Keyakinan</span>
+        <span>{{ "%.2f"|format(confidence) }}%</span>
+    </div>
+
+    <div class="progress-bar">
+        <div class="progress-fill"
+             style="width: {{ confidence }}%">
+        </div>
+    </div>
+</div>
+
+<div class="description-box">
+    <h3>Keterangan</h3>
+    <p>
+        Gambar tidak termasuk dalam dataset Batik Lasem.
+    </p>
+</div>
+
+{% else %}
+
+<span class="small-title">
+    MOTIF TERIDENTIFIKASI
+</span>
+
+<h2>{{ prediction }}</h2>
+
+<div class="confidence-box">
+    <div class="confidence-text">
+        <span>Tingkat Keyakinan</span>
+        <span>{{ "%.2f"|format(confidence) }}%</span>
+    </div>
+
+    <div class="progress-bar">
+        <div class="progress-fill"
+             style="width: {{ confidence }}%">
+        </div>
+    </div>
+</div>
+
+<div class="description-box">
+    <h3>Deskripsi Motif</h3>
+    <p>{{ sejarah }}</p>
+</div>
+
+<div class="description-box">
+    <h3>Filosofi dan Makna</h3>
+    <p>{{ filosofi }}</p>
+</div>
+
+{% endif %}
+
+            <!-- tombol -->
+            <div class="result-buttons">
+
+                <a href="/" class="again-btn">
+                    Klasifikasi Lagi
+                </a>
+
+                <button
+                    onclick="backHome()"
+                    class="home-btn">
+
+                    Kembali ke Awal
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+    </div>
+
+</section>
+
+<script>
+
+function openModal(){
+    document.getElementById("modal").style.display = "flex";
+}
+
+function goUpload(){
+    document.getElementById("modal").style.display = "none";
+    document.getElementById("landing-page").style.display = "none";
+    document.getElementById("upload-page").style.display = "flex";
+}
+
+function backHome(){
+    document.getElementById("upload-page").style.display = "none";
+    document.getElementById("landing-page").style.display = "block";
+}
+
+window.onload = function(){
+
+    {% if prediction %}
+    document.getElementById("landing-page").style.display = "none";
+    document.getElementById("upload-page").style.display = "flex";
+    {% endif %}
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klasifikasi Motif Batik Lasem</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <section class="hero">
+
+        <h1>BATIK LASEM</h1>
+
+        <h2>CLASSIFICATION SYSTEM</h2>
+
+    </section>
+
+    <section class="upload-section">
+
+        <div class="step-title">
+            01 / UNGGAH GAMBAR MOTIF
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <div class="upload-box">
+
+                {% if img_path %}
+                    <img src="{{ img_path }}" class="preview-image">
+                {% else %}
+                    <input type="file" name="image" required>
+                    <p>PNG • JPG • JPEG • WEBP</p>
+                {% endif %}
+
+            </div>
+
+            <div class="button-group">
+
+                <button type="submit" class="predict-btn">
+                    KLASIFIKASI MOTIF
+                </button>
+
+                <button type="button"
+                        class="reset-btn"
+                        onclick="location.href='/'">
+                    RESET
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    {% if prediction %}
+
+    <section class="result-section">
+
+        <div class="result-card">
+
+            <div class="result-header">
+
+                <div class="small-title">
+                    MOTIF TERIDENTIFIKASI
+                </div>
+
+                <div class="motif-name">
+                    {{ prediction }}
+                </div>
+
+            </div>
+
+            <div class="confidence-section">
+
+                <div class="confidence-top">
+                    <span>TINGKAT KEYAKINAN</span>
+                    <span>{{ "%.2f"|format(confidence) }}%</span>
+                </div>
+
+                <div class="bar">
+                    <div class="fill"
+                         style="width: {{ confidence }}%;"></div>
+                </div>
+
+            </div>
+
+            <div class="description-section">
+
+                <h3>DESKRIPSI MOTIF</h3>
+
+                <p>{{ sejarah }}</p>
+
+            </div>
+
+            <div class="philosophy-section">
+
+                <h3>FILOSOFI & MAKNA</h3>
+
+                <p>{{ filosofi }}</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+</body>
+</html>
